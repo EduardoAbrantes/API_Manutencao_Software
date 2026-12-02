@@ -43,6 +43,8 @@ jobs:
         run: pre-commit run --all-files --show-diff-on-failure
 
       - name: Executar testes com pytest
+        env:
+          DJANGO_SECRET_KEY: "test-secret-key-ci"
         run: pytest --cov=. --cov-report=xml
 
       - name: Análise estática com SonarQube Cloud
