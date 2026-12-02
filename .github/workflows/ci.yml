@@ -37,13 +37,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --only-binary=:all: -r requirements.txt
-          pip install --only-binary=:all: pre-commit pylint
+          pip install --only-binary=:all: pre-commit pylint pytest-cov
 
       - name: Executar verificações com pre-commit e Pylint
         run: pre-commit run --all-files --show-diff-on-failure
 
       - name: Executar testes com pytest
-        run: pytest
+        run: pytest --cov=. --cov-report=xml
 
       - name: Análise estática com SonarQube Cloud
         uses: SonarSource/sonarqube-scan-action@v6
