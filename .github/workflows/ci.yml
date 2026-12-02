@@ -34,7 +34,8 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Instalar dependências
-        run: pip install --only-binary=:all: --require-hashes -r requirements.txt
+        run: |
+          pip install --only-binary=:all: --require-hashes -r requirements.txt
 
       - name: Executar verificações com pre-commit e Pylint
         run: pre-commit run --all-files --show-diff-on-failure
