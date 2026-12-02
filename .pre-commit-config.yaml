@@ -1,0 +1,6 @@
+repos:
+  - repo: https://github.com/PyCQA/pylint
+    rev: v3.3.2
+    hooks:
+      - id: pylint
+        args: ["--fail-under=1.0"]
