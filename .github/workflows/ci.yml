@@ -46,6 +46,6 @@ jobs:
         run: pytest
 
       - name: Análise estática com SonarQube Cloud
-        uses: SonarSource/sonarqube-scan-action@v4
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
