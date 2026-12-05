@@ -21,8 +21,11 @@ from rest_framework.authtoken import views
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from produtos.views import ProdutoViewSet
 from vendas.views import VendaViewSet
-from django.http import HttpResponse
 
+from django.http import HttpResponse
+from django.views.decorators.http import require_GET
+
+@require_GET
 def hello_world(request):
     return HttpResponse("Hello World2")
 
