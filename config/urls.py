@@ -27,7 +27,7 @@ from django.views.decorators.http import require_GET
 
 @require_GET
 def hello_world(request):
-    return HttpResponse("Hello World2")
+    return HttpResponse("Hello World")
 
 router = SimpleRouter()
 router.register('api/produtos', ProdutoViewSet)
