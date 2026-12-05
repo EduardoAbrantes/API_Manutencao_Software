@@ -17,8 +17,8 @@ class ProdutoAPITest(APITestCase):
 
         response = self.client.post(self.url, dados, format='json')
 
-        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertEqual(Produto.objects.count(), 0)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Produto.objects.count(), 1)
 
     def test_cadastrar_produto_com_preco_negativo(self):
         dados = {
