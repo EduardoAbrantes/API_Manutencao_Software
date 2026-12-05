@@ -24,7 +24,7 @@ from vendas.views import VendaViewSet
 from django.http import HttpResponse
 
 def hello_world(request):
-    return HttpResponse("Hello World")
+    return HttpResponse("Hello World2")
 
 router = SimpleRouter()
 router.register('api/produtos', ProdutoViewSet)
