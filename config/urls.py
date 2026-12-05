@@ -21,6 +21,10 @@ from rest_framework.authtoken import views
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from produtos.views import ProdutoViewSet
 from vendas.views import VendaViewSet
+from django.http import HttpResponse
+
+def hello_world(request):
+    return HttpResponse("Hello World")
 
 router = SimpleRouter()
 router.register('api/produtos', ProdutoViewSet)
@@ -31,4 +35,5 @@ urlpatterns = [
     path("api/token-auth/", views.obtain_auth_token),
     path('schema/', SpectacularAPIView.as_view(), name='schema'),
     path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path("hello/", hello_world),
 ]+router.urls
