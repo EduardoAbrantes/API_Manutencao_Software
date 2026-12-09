@@ -25,6 +25,7 @@ from vendas.views import VendaViewSet
 from django.http import HttpResponse
 from django.views.decorators.http import require_GET
 
+@require_GET
 def hello_world(request):
     return HttpResponse("teste")
 
